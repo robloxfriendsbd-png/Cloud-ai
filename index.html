@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1a">
+  <title>CLOUD AI — AI Workspace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">☁</span><div><b>CLOUD AI</b><small>AI Workspace</small></div></div>
+    <button class="new-chat" onclick="newChat()">＋ New Chat</button>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <button class="nav active" data-page="chat" onclick="showPage('chat')">✦ AI Assistant</button>
+      <button class="nav" data-page="agent" onclick="showPage('agent')">🤖 AI Agent</button>
+      <button class="nav" data-page="website" onclick="showPage('website')">🌐 Website Builder</button>
+      <button class="nav" data-page="coding" onclick="showPage('coding')">💻 Coding Studio</button>
+      <button class="nav" data-page="image" onclick="showPage('image')">🎨 AI Image</button>
+      <button class="nav" data-page="video" onclick="showPage('video')">🎬 AI Video</button>
+      <button class="nav" data-page="voice" onclick="showPage('voice')">🎙️ AI Voice</button>
+      <button class="nav" data-page="projects" onclick="showPage('projects')">📁 My Projects</button>
+      <button class="nav" data-page="publish" onclick="showPage('publish')">🚀 Publish Center</button>
+    </nav>
+    <div class="sidebar-footer"><span class="dot"></span> Workspace ready<small>CLOUD AI v1.0 starter</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+      <b>☁ CLOUD AI <span class="top-subtitle">Workspace</span></b>
+      <button class="theme" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <section class="page active" id="page-chat">
+      <div class="hero">
+        <div class="hero-icon">☁️</div>
+        <p class="eyebrow">YOUR AI WORKSPACE</p>
+        <h1>Imagine More.<br><span>Create Anything.</span></h1>
+        <p>Chat, code, create and build with CLOUD AI.</p>
+      </div>
+      <div class="quick-grid">
+        <button onclick="usePrompt('Help me build a website')">🌐 Build a website</button>
+        <button onclick="usePrompt('Write a JavaScript program')">💻 Write code</button>
+        <button onclick="usePrompt('Create a funny cartoon story')">📖 Create a story</button>
+        <button onclick="usePrompt('Help me plan an Android app')">📱 Plan an app</button>
+      </div>
+      <div id="chatArea" class="chat-area">
+        <div class="welcome"><b>Welcome to CLOUD AI!</b><p>What would you like to create today?</p></div>
+      </div>
+      <div class="composer">
+        <textarea id="messageInput" rows="1" placeholder="Message CLOUD AI..." onkeydown="handleEnter(event)"></textarea>
+        <button id="sendButton" onclick="sendMessage()" aria-label="Send message">➤</button>
+      </div>
+      <p class="disclaimer">AI can make mistakes. Check important information.</p>
+    </section>
+
+    <section class="page" id="page-agent">
+      <div class="heading"><p class="eyebrow">AUTOMATION</p><h1>AI Agent</h1><p>Describe a task and ask CLOUD AI to create a plan.</p></div>
+      <div class="panel">
+        <textarea id="agentTask" placeholder="Example: Plan a portfolio website for a student..."></textarea>
+        <button class="primary" onclick="runTool('agentTask','agentResult','Create a safe, practical, step-by-step task plan for: ')">Create task plan</button>
+        <div id="agentResult" class="result"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-website">
+      <div class="heading"><p class="eyebrow">CREATE</p><h1>Website Builder</h1><p>Ask the AI to draft website code from your idea.</p></div>
+      <div class="panel">
+        <textarea id="websiteTask" placeholder="Describe your website..."></textarea>
+        <button class="primary" onclick="runTool('websiteTask','websiteResult','Create a beginner-friendly website starter. Show index.html, style.css and app.js separately for this idea: ')">Generate website plan</button>
+        <div id="websiteResult" class="result"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-coding">
+      <div class="heading"><p class="eyebrow">DEVELOPMENT</p><h1>Coding Studio</h1><p>Get coding explanations and code drafts.</p></div>
+      <div class="panel">
+        <textarea id="codingTask" placeholder="What do you want to code?"></textarea>
+        <button class="primary" onclick="runTool('codingTask','codingResult','Act as a coding tutor. Explain the solution and provide code for: ')">Generate code</button>
+        <div id="codingResult" class="result"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-image">
+      <div class="heading"><p class="eyebrow">CREATIVE STUDIO</p><h1>AI Image</h1></div>
+      <div class="panel">
+        <p>Image generation needs a separate image model/provider connection.</p>
+        <textarea id="imagePrompt" placeholder="Describe the image you want..."></textarea>
+        <button class="primary" onclick="showComingSoon('Image generation')">Check image tool</button>
+        <div id="imageResult" class="result"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-video">
+      <div class="heading"><p class="eyebrow">VIDEO STUDIO</p><h1>AI Video</h1></div>
+      <div class="panel">
+        <p>Video generation needs a separate video model/provider connection.</p>
+        <textarea id="videoPrompt" placeholder="Describe your video..."></textarea>
+        <button class="primary" onclick="showComingSoon('Video generation')">Check video tool</button>
+        <div id="videoResult" class="result"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-voice">
+      <div class="heading"><p class="eyebrow">VOICE STUDIO</p><h1>AI Voice</h1></div>
+      <div class="panel">
+        <p>Use your browser's built-in speech feature to read text aloud.</p>
+        <textarea id="voiceText" placeholder="Write text here..."></textarea>
+        <button class="primary" onclick="speakText()">🔊 Speak</button>
+        <button class="secondary" onclick="stopSpeech()">Stop</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-projects">
+      <div class="heading"><p class="eyebrow">YOUR WORK</p><h1>My Projects</h1><p>Projects are saved in this browser only.</p></div>
+      <div class="panel">
+        <input id="projectName" placeholder="Project name">
+        <button class="primary" onclick="saveProject()">Save project</button>
+        <div id="projectList" class="result"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-publish">
+      <div class="heading"><p class="eyebrow">LAUNCH</p><h1>Publish Center</h1></div>
+      <div class="panel">
+        <h3>Website publishing</h3>
+        <p>Connect a hosting provider such as Cloudflare Pages to deploy a website. Deployment is not connected in this starter project.</p>
+        <h3>Android app building</h3>
+        <p>APK generation needs a separate Android build pipeline. It is not connected yet.</p>
+        <p class="notice">Never put private API keys or deployment tokens in public frontend files.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
